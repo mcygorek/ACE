@@ -401,11 +401,11 @@ std::cout<<key<<": "<<std::endl<<L_Vector_to_H_Matrix(OneBody.back().second.tran
       if(set_precision>0)*reduced_system_chi_ofs2<<std::setprecision(set_precision);
       if(set_precision>0)*reduced_system_chi_ofs3<<std::setprecision(set_precision);
     }else{
-      if(reduced_system_chi_ofs->is_open())reduced_system_chi_ofs->close();
+      if(reduced_system_chi_ofs && reduced_system_chi_ofs->is_open())reduced_system_chi_ofs->close();
       reduced_system_chi_ofs.reset(nullptr);
-      if(reduced_system_chi_ofs2->is_open())reduced_system_chi_ofs2->close();
+      if(reduced_system_chi_ofs2 && reduced_system_chi_ofs2->is_open())reduced_system_chi_ofs2->close();
       reduced_system_chi_ofs2.reset(nullptr);
-      if(reduced_system_chi_ofs3->is_open())reduced_system_chi_ofs3->close();
+      if(reduced_system_chi_ofs3 && reduced_system_chi_ofs3->is_open())reduced_system_chi_ofs3->close();
       reduced_system_chi_ofs3.reset(nullptr);
     }
     
