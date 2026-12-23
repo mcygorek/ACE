@@ -163,7 +163,7 @@ void ProcessTensorForwardList::setup2(Parameters &param, std::vector<std::shared
             param.get_as_bool("use_Gaussian_divide_and_conquer",false))
        ) | use_Gaussian_repeat | (use_Gaussian_log_hybrid>0);
 
-  bool use_Gaussian_infinite = param.get_as_bool("use_Gaussian_infinite");
+  bool use_Gaussian_infinite = param.get_as_bool("use_Gaussian_infinite", param.get_as_bool("use_uniTEMPO"));
 
   bool use_Gaussian_fw = param.get_as_bool("use_Gaussian_fw");
   bool use_Gaussian_select = param.get_as_bool("use_Gaussian_select",false);

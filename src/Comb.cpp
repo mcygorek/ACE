@@ -133,6 +133,14 @@ std::cout<<"keep: "<<keep<<std::endl;
 
 
 
+void Comb::sweep_d2_d4(const TruncatedSVD &trunc, int verbosity){
+  if(n_tot<2)return;
+  Eigen::MatrixXcd P;
+  for(int l=0; l<n_tot; l++){
+    if(verbosity>0){std::cout<<"site "<<l<<" ";}
+    get(l,ForwardPreload).sweep_d2_d4(trunc, P, (l==n_tot-1), verbosity);
+  }
+}
 void Comb::sweep_d4_d2(const TruncatedSVD &trunc, int verbosity){
   if(n_tot<2)return;
   Eigen::MatrixXcd P;

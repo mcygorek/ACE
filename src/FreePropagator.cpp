@@ -492,7 +492,7 @@ std::cout<<"DEBUG: skipping calculation (precalculated)"<<t<<std::endl;
         Eigen::MatrixXcd ML=param.get_as_operator_check("apply_Operator_left_right", i, 1);
         Eigen::MatrixXcd MR=param.get_as_operator_check("apply_Operator_left_right", i, 2);
 
-        bool apply_before=param.get_as_bool("apply_Operator", false, i, 3);
+        bool apply_before=param.get_as_bool("apply_Operator_left_right", false, i, 3);
         add_MultitimeOp(time, ML, MR, apply_before);
       }
     }

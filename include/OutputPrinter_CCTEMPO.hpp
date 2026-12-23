@@ -23,12 +23,20 @@ struct OutputPrinter_CCTEMPO{
   std::vector<size_t> eigenstate_components;
 
 
+  //Get bond dimension of reduced system density matrix MPO
+  double reduced_system_chi_threshold; 
+  std::unique_ptr<std::ofstream> reduced_system_chi_ofs; 
+  std::unique_ptr<std::ofstream> reduced_system_chi_ofs2; 
+  std::unique_ptr<std::ofstream> reduced_system_chi_ofs3; 
+
 
   void set_stream(const std::string &outfile, int precision);
   void clear();
 
   void print(int n, double t, const MPO & state, const std::vector<Eigen::VectorXcd> &closure);
   void print(int n, double t, Comb &comb);
+
+  void print_reduced_system_chi(int n, double t, Comb &comb);
   
   void print_eigenstate_occupations(double t, const Eigen::MatrixXcd & H, const MPO & state, const std::vector<Eigen::VectorXcd> & closure);
   void print_eigenstate_occupations(double t, const Eigen::MatrixXcd & H, Comb &comb);

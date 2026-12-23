@@ -20,6 +20,8 @@ std::complex<double> evaluate(const std::vector<int> &list_d3);
 
 
 void join_d3_d1_compress_d2_d4(const MPO & other, const TruncatedSVD &trunc, int verbosity=1);
+
+void sweep_d2_d4(const TruncatedSVD &trunc, int verbosity=1);
 void sweep_d4_d2(const TruncatedSVD &trunc, int verbosity=1);
 
 

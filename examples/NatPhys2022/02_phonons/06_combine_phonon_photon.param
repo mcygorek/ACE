@@ -5,7 +5,7 @@ Nintermediate        20
 
 threshold             5e-8
 dict_zero             1e-12
-print_timestep        true
+print_timesteps       true
 
 
 add_Hamiltonian  {-1.5*|1><1|_2}

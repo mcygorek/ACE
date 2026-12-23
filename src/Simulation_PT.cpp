@@ -63,11 +63,11 @@ void Simulation_PT::propagate_system(
             tmp2 += tmp3 * std::get<2>(fprop->Lindbladians[j]);
           }
           tmp.swap(tmp2);
-          tmp*=dt/((double) k);
+          tmp*=dt2/((double) k);
           //state.col(c)+=tmp.reshaped<Eigen::RowMajor>();
           state.col(c)+=H_Matrix_to_L_Vector(tmp);
 
-	  if(pTthr>0 && tmp.squaredNorm()<pTthr*pTthr){
+	        if(pTthr>0 && tmp.squaredNorm()<pTthr*pTthr){
             break;
           }
         }
@@ -116,7 +116,7 @@ void Simulation_PT::propagate_system(
                 Eigen::Map<Eigen::MatrixXcd>(tmp3.data(), N, N*cols);
           }
           tmp.swap(tmp2);
-          tmp*=dt/((double) k);
+          tmp*=dt2/((double) k);
           state+=tmp;
         }
      }
