@@ -26,12 +26,9 @@ int main(int args, char** argv){
 
   Simulation_CCTEMPO sim(param);
 
-std::cout<<"test0"<<std::endl;
   OutputPrinter_CCTEMPO outp(param);
-std::cout<<"test1"<<std::endl;
 
   sim.run(mpo_prop, nodes, initial, tgrid, trunc_layout, outp);
-std::cout<<"test2"<<std::endl;
 
  }catch (DummyException &e){
   return 1;
